@@ -33,7 +33,10 @@ public class SideIOContainer {
 
 	public boolean handlePacket(NBTTagCompound data) {
 		if (data.hasKey(DATA_IO_MODE)) {
-			setSideIO(BlockSide.fromName(data.getString(DATA_SIDE)), IOMode.fromName(data.getString(DATA_IO_MODE)));
+			IOMode ioMode = IOMode.fromName(data.getString(DATA_IO_MODE));
+			if (canSideIOBeDisabled || ioMode != IOMode.DISABLED) {
+				setSideIO(BlockSide.fromName(data.getString(DATA_SIDE)), ioMode);
+			}
 			return true;
 		}
 		return false;
